@@ -12,6 +12,14 @@
       <div class="brand-mark">EAN</div>
       <div><h1>Search EAN</h1><p>Product identifier finder</p></div>
     </header>
+    <form id="lookup-form" class="lookup-form">
+      <label for="lookup-query">Open product by EAN / article number</label>
+      <div class="lookup-row">
+        <input id="lookup-query" type="search" placeholder="Enter EAN or SKU…" autocomplete="off" required>
+        <button type="submit" class="lookup-button">Find</button>
+      </div>
+      <p class="lookup-help">Searches Hamleys and opens results in a new tab.</p>
+    </form>
     <div id="status" class="status" role="status">Scanning current page…</div>
     <section id="product" class="product hidden">
       <h2 id="product-name"></h2>
