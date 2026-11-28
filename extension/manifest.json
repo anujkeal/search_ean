@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Search EAN — Product Identifier",
+  "version": "1.0.0",
+  "description": "Find product EAN/GTIN and article number/SKU, or open a product by identifier.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_title": "Search EAN",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://hamleys.in/*",
+        "https://www.hamleys.in/*",
+        "https://hamleys.fynd.io/*"
+      ],
+      "js": [
+        "search-redirect.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
