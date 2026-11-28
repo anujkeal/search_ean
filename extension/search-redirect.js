@@ -6,7 +6,7 @@
   if (marker && requested) {
     try {
       sessionStorage.setItem(key, requested);
-      sessionStorage.setItem(key + "_startPath", current.pathname);
+      sessionStorage.setItem(key + "_startUrl", current.pathname + current.search);
     } catch (_) {}
     current.searchParams.delete("lookup");
     current.searchParams.delete("ean_lookup");
@@ -59,12 +59,12 @@
   let redirected = false;
   const openFirstResult = () => {
     if (redirected) return;
-    let didSubmit = false, startPath = "";
+    let didSubmit = false, startUrl = "";
     try {
       didSubmit = sessionStorage.getItem(key + "_submitted") === "1";
-      startPath = sessionStorage.getItem(key + "_startPath") || "";
+      startUrl = sessionStorage.getItem(key + "_startUrl") || "";
     } catch (_) {}
-    if (!didSubmit || (startPath && location.pathname === startPath)) return;
+    if (!didSubmit || (startUrl && location.pathname + location.search === startUrl)) return;
     const result = [...document.querySelectorAll("a[href]")].find(a =>
       productLink(a.href) && visible(a) &&
       (a.innerText || a.getAttribute("aria-label") || "").trim()
@@ -74,7 +74,7 @@
     try {
       sessionStorage.removeItem(key);
       sessionStorage.removeItem(key + "_submitted");
-      sessionStorage.removeItem(key + "_startPath");
+      sessionStorage.removeItem(key + "_startUrl");
     } catch (_) {}
     location.assign(result.href);
     observer.disconnect();
