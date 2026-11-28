@@ -13,6 +13,8 @@ A lightweight Chrome extension (Manifest V3) that scans the active product page 
 
 ## How it works
 
+- Enter an EAN or article number in the popup and press **Find** to open Hamleys search results in a new tab.
+
 - Reads Product JSON-LD structured data.
 - Checks common page state objects and embedded JSON.
 - Checks explicitly labeled EAN/barcode and article/SKU fields in page markup.
