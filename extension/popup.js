@@ -193,7 +193,8 @@ lookupForm.addEventListener("submit", async event => {
   }
 
   // Hamleys/Fynd storefront search uses the search route with a q query parameter.
-  const searchUrl = new URL("/search", baseUrl.origin);
+  const searchPath = /^\/en\//i.test(baseUrl.pathname) ? "/en/search" : "/search";
+  const searchUrl = new URL(searchPath, baseUrl.origin);
   searchUrl.searchParams.set("q", query);
   searchUrl.searchParams.set("ean_lookup", "1");
   await chrome.tabs.create({ url: searchUrl.href, active: true });
