@@ -13,8 +13,8 @@ A lightweight Chrome extension (Manifest V3) that scans the active product page 
 
 ## How it works
 
-- Enter an EAN or article number in the popup and press **Find** to search Hamleys in a new tab.
-- On Hamleys search pages, the extension attempts to open the first product result automatically. If no product link is found, the search results remain open.
+- Enter an EAN or article number in the popup and press **Find** to open Hamleys' product listing and submit the identifier through the site's own search field (rather than guessing a `/search` URL).
+- After the storefront updates to search results, the extension attempts to open the first product result automatically.
 
 - Reads Product JSON-LD structured data.
 - Checks common page state objects and embedded JSON.
