@@ -2,7 +2,7 @@
   // Only act on search tabs explicitly opened by Search EAN.
   const params = new URLSearchParams(location.search);
   if (params.get("ean_lookup") !== "1") return;
-  if (!/\/search\/?$/i.test(location.pathname)) return;
+  if (!/\/(?:en\/)?search\/?$/i.test(location.pathname)) return;
 
   // Remove the one-shot marker so manual refresh does not trigger another redirect.
   params.delete("ean_lookup");
