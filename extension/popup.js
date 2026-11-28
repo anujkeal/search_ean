@@ -171,3 +171,29 @@ document.querySelectorAll("[data-copy]").forEach(button => {
   });
 });
 scan();
+
+
+// Search by a known EAN or article number and open the store's search page in a new tab.
+const lookupForm = document.getElementById("lookup-form");
+const lookupInput = document.getElementById("lookup-query");
+lookupForm.addEventListener("submit", async event => {
+  event.preventDefault();
+  const query = lookupInput.value.trim();
+  if (!query) {
+    lookupInput.focus();
+    return;
+  }
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  let baseUrl;
+  try {
+    baseUrl = new URL(tab?.url || "https://hamleys.in/");
+    if (!/^https?:$/.test(baseUrl.protocol)) throw new Error("Unsupported page");
+  } catch (_) {
+    baseUrl = new URL("https://hamleys.in/");
+  }
+
+  // Hamleys/Fynd storefront search uses the search route with a q query parameter.
+  const searchUrl = new URL("/search", baseUrl.origin);
+  searchUrl.searchParams.set("q", query);
+  await chrome.tabs.create({ url: searchUrl.href, active: true });
+});
