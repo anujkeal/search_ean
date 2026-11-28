@@ -4,7 +4,10 @@
   const marker = current.searchParams.get("ean_lookup") === "1";
   const key = "__search_ean_lookup";
   if (marker && requested) {
-    try { sessionStorage.setItem(key, requested); } catch (_) {}
+    try {
+      sessionStorage.setItem(key, requested);
+      sessionStorage.setItem(key + "_startPath", current.pathname);
+    } catch (_) {}
     current.searchParams.delete("lookup");
     current.searchParams.delete("ean_lookup");
     history.replaceState(history.state, "", current.pathname + (current.search ? current.search : "") + current.hash);
@@ -34,6 +37,7 @@
     const input = locateSearch();
     if (!input) return;
     submitted = true;
+    try { sessionStorage.setItem(key + "_submitted", "1"); } catch (_) {}
     setNativeValue(input, query);
     const form = input.closest("form");
     if (form && typeof form.requestSubmit === "function") {
@@ -43,10 +47,6 @@
       input.dispatchEvent(new KeyboardEvent("keypress", { key: "Enter", code: "Enter", bubbles: true }));
       input.dispatchEvent(new KeyboardEvent("keyup", { key: "Enter", code: "Enter", bubbles: true }));
     }
-    // Allow the storefront's search state/route to update before choosing a result.
-    setTimeout(() => {
-      try { sessionStorage.setItem(key + "_submitted", "1"); } catch (_) {}
-    }, 1800);
   };
 
   const productLink = href => {
@@ -59,17 +59,22 @@
   let redirected = false;
   const openFirstResult = () => {
     if (redirected) return;
-    let didSubmit = false;
-    try { didSubmit = sessionStorage.getItem(key + "_submitted") === "1"; } catch (_) {}
-    if (!didSubmit) return;
-    const links = [...document.querySelectorAll("a[href]")];
-    const result = links.find(a => productLink(a.href) && visible(a) &&
-      (a.innerText || a.getAttribute("aria-label") || "").trim());
+    let didSubmit = false, startPath = "";
+    try {
+      didSubmit = sessionStorage.getItem(key + "_submitted") === "1";
+      startPath = sessionStorage.getItem(key + "_startPath") || "";
+    } catch (_) {}
+    if (!didSubmit || (startPath && location.pathname === startPath)) return;
+    const result = [...document.querySelectorAll("a[href]")].find(a =>
+      productLink(a.href) && visible(a) &&
+      (a.innerText || a.getAttribute("aria-label") || "").trim()
+    );
     if (!result) return;
     redirected = true;
     try {
       sessionStorage.removeItem(key);
       sessionStorage.removeItem(key + "_submitted");
+      sessionStorage.removeItem(key + "_startPath");
     } catch (_) {}
     location.assign(result.href);
     observer.disconnect();
@@ -81,6 +86,6 @@
   });
   observer.observe(document.documentElement, { childList: true, subtree: true, attributes: true });
   submitNativeSearch();
-  setTimeout(() => { openFirstResult(); }, 2200);
+  setTimeout(openFirstResult, 2200);
   setTimeout(() => observer.disconnect(), 20000);
 })();
