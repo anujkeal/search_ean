@@ -3,10 +3,10 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 android {
-    namespace = "in.search.ean"
+    namespace = "com.anujkeal.searchean"
     compileSdk = 35
     defaultConfig {
-        applicationId = "in.search.ean"
+        applicationId = "com.anujkeal.searchean"
         minSdk = 23
         targetSdk = 35
         versionCode = 1
