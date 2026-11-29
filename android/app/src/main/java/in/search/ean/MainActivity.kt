@@ -1,4 +1,4 @@
-package in.search.ean
+package com.anujkeal.searchean
 
 import android.annotation.SuppressLint
 import android.app.Activity
