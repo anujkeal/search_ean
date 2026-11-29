@@ -53,7 +53,7 @@ class MainActivity : Activity() {
 
         identifier = EditText(this).apply {
             hint = "Enter EAN / SKU / article number"
-            singleLine = true
+            setSingleLine(true)
             inputType = android.text.InputType.TYPE_CLASS_TEXT
             imeOptions = EditorInfo.IME_ACTION_SEARCH
         }
@@ -78,7 +78,7 @@ class MainActivity : Activity() {
         root.addView(status)
 
         progress = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
-            visibility = View.GONE
+            setVisibility(View.GONE)
         }
         root.addView(progress, LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, dp(4)
@@ -91,7 +91,7 @@ class MainActivity : Activity() {
             webViewClient = object : WebViewClient() {
                 override fun onPageFinished(view: WebView, url: String) {
                     super.onPageFinished(view, url)
-                    progress.visibility = View.GONE
+                    progress.setVisibility(View.GONE)
                     if (pendingQuery.isNotBlank()) {
                         status.text = "Searching Hamleys for: $pendingQuery"
                         injectNativeSearch(pendingQuery)
@@ -125,7 +125,7 @@ class MainActivity : Activity() {
         pendingQuery = query
         (getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager)
             .hideSoftInputFromWindow(identifier.windowToken, 0)
-        progress.visibility = View.VISIBLE
+        progress.setVisibility(View.VISIBLE)
         status.text = "Opening Hamleys…"
         webView.loadUrl("https://hamleys.in/en/products")
     }
