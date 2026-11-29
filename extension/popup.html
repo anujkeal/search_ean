@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Search EAN</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="brand-mark">EAN</div>
+      <div><h1>Search EAN</h1><p>Product identifier finder</p></div>
+    </header>
+    <form id="lookup-form" class="lookup-form">
+      <label for="lookup-query">Open product by EAN / article number</label>
+      <div class="lookup-row">
+        <input id="lookup-query" type="search" placeholder="Enter EAN or SKU…" autocomplete="off" required>
+        <button type="submit" class="lookup-button">Find</button>
+      </div>
+      <p class="lookup-help">Searches Hamleys and opens results in a new tab.</p>
+    </form>
+    <div id="status" class="status" role="status">Scanning current page…</div>
+    <section id="product" class="product hidden">
+      <h2 id="product-name"></h2>
+      <div class="field">
+        <div class="field-heading"><span>EAN / GTIN</span><span id="ean-source" class="source"></span></div>
+        <div class="value-row"><code id="ean-value">—</code><button data-copy="ean" class="copy" disabled>Copy</button></div>
+      </div>
+      <div class="field">
+        <div class="field-heading"><span>Article number / SKU</span><span id="sku-source" class="source"></span></div>
+        <div class="value-row"><code id="sku-value">—</code><button data-copy="sku" class="copy" disabled>Copy</button></div>
+      </div>
+      <p id="confidence" class="note"></p>
+    </section>
+    <button id="scan" class="scan">Scan again</button>
+    <footer>Reads product details available in the active tab. Nothing is sent to a server.</footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
