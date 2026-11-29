@@ -93,8 +93,10 @@ class MainActivity : Activity() {
                     super.onPageFinished(view, url)
                     this@MainActivity.progress.visibility = View.GONE
                     if (pendingQuery.isNotBlank()) {
-                        status.text = "Searching Hamleys for: $pendingQuery"
-                        injectNativeSearch(pendingQuery)
+                        val query = pendingQuery
+                        pendingQuery = "" // Prevent re-submitting the search after results navigate.
+                        status.text = "Searching Hamleys for: $query"
+                        injectNativeSearch(query)
                     } else {
                         status.text = "Hamleys page loaded."
                     }
@@ -157,25 +159,9 @@ class MainActivity : Activity() {
                 const form = input.closest('form');
                 if (form) form.requestSubmit();
                 else input.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',code:'Enter',bubbles:true}));
-                window.__searchEanQuery = q;
-                window.__searchEanStartedAt = Date.now();
-                const watch = new MutationObserver(() => {
-                  if (Date.now() - window.__searchEanStartedAt < 1400) return;
-                  const links = [...document.querySelectorAll('a[href]')];
-                  const result = links.find(a => {
-                    try {
-                      const u = new URL(a.href,location.origin);
-                      return u.origin === location.origin && /\/(product|products)\/[^/?#]+/i.test(u.pathname)
-                        && a.getBoundingClientRect().width > 0;
-                    } catch(e) { return false; }
-                  });
-                  if (result) {
-                    watch.disconnect();
-                    location.href = result.href;
-                  }
-                });
-                watch.observe(document.documentElement,{childList:true,subtree:true});
-                setTimeout(() => watch.disconnect(), 15000);
+                // Never auto-open the first product link. Search results can contain
+                // a similar but incorrect item for an EAN; leave results for verification.
+
               };
               run();
             })();
