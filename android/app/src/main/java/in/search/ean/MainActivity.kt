@@ -91,7 +91,7 @@ class MainActivity : Activity() {
             webViewClient = object : WebViewClient() {
                 override fun onPageFinished(view: WebView, url: String) {
                     super.onPageFinished(view, url)
-                    progress.setVisibility(View.GONE)
+                    this@MainActivity.progress.visibility = View.GONE
                     if (pendingQuery.isNotBlank()) {
                         status.text = "Searching Hamleys for: $pendingQuery"
                         injectNativeSearch(pendingQuery)
